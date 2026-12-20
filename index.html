@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periodic Table of Elements | Interactive Chemical Encyclopedia</title>
+  <meta name="description" content="Explore an interactive, high-polish Periodic Table of chemical elements. Features full descriptions, atomic structures, temperature state transitions, Bohr model visualizer, comparison tool, and quiz game.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container" id="app-container">
+    
+    <!-- Header Area -->
+    <header>
+      <div class="brand-section">
+        <h1>Periodic Table <span>Interactive</span></h1>
+        <p>A comprehensive chemical encyclopedia and interactive learning environment</p>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Search bar -->
+        <div class="search-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" id="element-search" placeholder="Search by name, symbol, or number...">
+        </div>
+
+        <!-- Start Quiz Button -->
+        <button id="start-quiz-btn" class="btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Quick Quiz
+        </button>
+
+        <!-- Study Center Button -->
+        <button id="open-study-center-btn" class="btn btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          Study Center
+        </button>
+
+        <!-- Reset Button -->
+        <button id="reset-filters-btn" class="btn">
+          Clear Filters
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-grid">
+      
+      <!-- Controls panel: Category filters and Temperature slider -->
+      <section class="controls-panel">
+        
+        <!-- Category filters -->
+        <div class="filters-section">
+          <span class="section-title">Filter by Element Group / Category</span>
+          <div class="filters-grid" id="category-filters-container">
+            <button class="filter-badge" data-category="reactive-nonmetal">Reactive Nonmetals</button>
+            <button class="filter-badge" data-category="noble-gas">Noble Gases</button>
+            <button class="filter-badge" data-category="alkali-metal">Alkali Metals</button>
+            <button class="filter-badge" data-category="alkaline-earth-metal">Alkaline Earth Metals</button>
+            <button class="filter-badge" data-category="metalloid">Metalloids</button>
+            <button class="filter-badge" data-category="post-transition-metal">Post-Transition Metals</button>
+            <button class="filter-badge" data-category="transition-metal">Transition Metals</button>
+            <button class="filter-badge" data-category="lanthanide">Lanthanides</button>
+            <button class="filter-badge" data-category="actinide">Actinides</button>
+            <button class="filter-badge" data-category="unknown">Unknown</button>
+          </div>
+        </div>
+
+        <!-- Temperature slider controls -->
+        <div class="temp-section">
+          <div class="temp-header">
+            <span class="section-title">Temperature State Explorer</span>
+            <span class="temp-value" id="temp-display">298 K / 25 °C</span>
+          </div>
+          
+          <div class="temp-slider-container">
+            <input type="range" id="temp-slider" class="temp-slider" min="0" max="6000" value="298" step="10">
+          </div>
+          
+          <div class="temp-presets">
+            <button class="temp-preset-btn" data-temp="0">Absolute Zero (0 K)</button>
+            <button class="temp-preset-btn" data-temp="273">Freezing Water (273 K)</button>
+            <button class="temp-preset-btn" data-temp="298">Room Temp (298 K)</button>
+            <button class="temp-preset-btn" data-temp="373">Boiling Water (373 K)</button>
+            <button class="temp-preset-btn" data-temp="6000">Sun Surface (6000 K)</button>
+          </div>
+
+          <!-- States Legend -->
+          <div class="states-legend">
+            <div class="state-indicator">
+              <div class="state-dot solid"></div>
+              <span>Solid</span>
+            </div>
+            <div class="state-indicator">
+              <div class="state-dot liquid"></div>
+              <span>Liquid</span>
+            </div>
+            <div class="state-indicator">
+              <div class="state-dot gas"></div>
+              <span>Gas</span>
+            </div>
+            <div class="state-indicator">
+              <div class="state-dot synthetic"></div>
+              <span>Synthetic / Unknown</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Periodic Table Container -->
+      <section class="table-viewport">
+        <div id="periodic-table" class="periodic-table-grid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Side-Drawer Details Panel -->
+    <aside id="detail-drawer" class="detail-drawer">
+      <div class="drawer-header">
+        <h2>Element Details</h2>
+        <button id="close-drawer-btn" class="close-drawer" aria-label="Close details panel">&times;</button>
+      </div>
+      
+      <div class="drawer-content" id="drawer-content">
+        <!-- Rendered dynamically by app.js when an element is clicked -->
+        <div style="text-align: center; color: var(--text-muted); margin-top: 40px;">
+          <p>Click on any element in the grid to view detailed explanations, physical properties, and atomic structures.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Compare Elements Dock (sticky bottom bar) -->
+    <div id="compare-dock" class="compare-dock">
+      <div style="font-weight: 500; font-size: 0.9rem;">Compare Elements:</div>
+      <div class="compare-items-list" id="compare-items-list">
+        <!-- populated dynamically -->
+      </div>
+      <button id="compare-action-btn" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.85rem;" disabled>
+        Compare Now
+      </button>
+      <button id="compare-clear-btn" class="btn" style="padding: 6px 10px; font-size: 0.85rem;">
+        Cancel
+      </button>
+    </div>
+
+    <!-- Comparison Details Modal Screen -->
+    <div id="compare-modal" class="compare-modal">
+      <div class="compare-container">
+        <div class="compare-header">
+          <h2 class="compare-title">Element Comparison</h2>
+          <button id="close-compare-modal-btn" class="close-drawer" style="font-size: 1.8rem;">&times;</button>
+        </div>
+        <div class="compare-content" id="compare-modal-content">
+          <!-- Filled dynamically by app.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Trivia Quiz Modal -->
+    <div id="quiz-modal" class="quiz-modal">
+      <div class="quiz-card" id="quiz-card">
+        <!-- populated dynamically via app.js -->
+      </div>
+    </div>
+
+    <!-- Study Center Full-Screen Overlay -->
+    <div id="study-center-overlay" class="study-center-overlay">
+      <div class="study-center-container">
+        
+        <!-- Sidebar Navigation within Study Center -->
+        <div class="study-center-sidebar">
+          <h2>Study Center</h2>
+          <div class="study-nav-list">
+            <button class="study-nav-btn active" id="nav-flashcards-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+              Flashcards Deck
+            </button>
+            <button class="study-nav-btn" id="nav-quiz-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+              Practice Quiz
+            </button>
+          </div>
+          <button id="close-study-center-btn" class="btn" style="margin-top: auto;">
+            Back to Periodic Grid
+          </button>
+        </div>
+
+        <!-- Main Workspace Area of Study Center -->
+        <div class="study-center-main">
+          
+          <!-- TAB 1: FLASHCARDS STUDY DECK -->
+          <div class="study-tab-content active" id="tab-flashcards">
+            <div class="study-section-header">
+              <div>
+                <h3>Flashcard Study Deck</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Flip cards to review element names, symbols, configurations, and uses.</p>
+              </div>
+              
+              <!-- Deck Filters -->
+              <div class="deck-controls">
+                <select id="flashcard-deck-filter" class="search-wrapper" style="width: 200px; padding: 6px 12px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-primary); outline: none;">
+                  <option value="all">All Elements</option>
+                  <option value="reactive-nonmetal">Reactive Nonmetals</option>
+                  <option value="noble-gas">Noble Gases</option>
+                  <option value="alkali-metal">Alkali Metals</option>
+                  <option value="alkaline-earth-metal">Alkaline Earth Metals</option>
+                  <option value="metalloid">Metalloids</option>
+                  <option value="post-transition-metal">Post-Transition Metals</option>
+                  <option value="transition-metal">Transition Metals</option>
+                  <option value="lanthanide">Lanthanides</option>
+                  <option value="actinide">Actinides</option>
+                  <option value="needs-review">Needs Review Stack</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Flashcard Frame -->
+            <div class="flashcard-deck-container">
+              
+              <div class="flashcard-wrapper">
+                <div class="flashcard" id="study-flashcard">
+                  <!-- Front Side -->
+                  <div class="flashcard-face flashcard-front" id="flashcard-front-face">
+                    <!-- filled dynamically -->
+                  </div>
+                  <!-- Back Side -->
+                  <div class="flashcard-face flashcard-back" id="flashcard-back-face">
+                    <!-- filled dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Deck Progress & Nav Controls -->
+              <div class="deck-nav-controls">
+                <button id="deck-prev-btn" class="btn" style="padding: 8px 16px;">&larr; Previous</button>
+                <div class="deck-progress-text" id="deck-progress-text">Card 1 of 118</div>
+                <button id="deck-next-btn" class="btn" style="padding: 8px 16px;">Next &rarr;</button>
+              </div>
+
+              <!-- Status Marking Flags -->
+              <div class="deck-status-flags">
+                <button id="flag-review-btn" class="btn" style="border-color: var(--color-alkali-metal); color: var(--color-alkali-metal); background: rgba(255, 82, 82, 0.05); padding: 8px 20px;">
+                  Need Review
+                </button>
+                <button id="flag-known-btn" class="btn" style="border-color: var(--color-post-transition-metal); color: var(--color-post-transition-metal); background: rgba(29, 209, 161, 0.05); padding: 8px 20px;">
+                  Got It!
+                </button>
+              </div>
+
+              <div class="deck-stats-footer" id="deck-stats-footer">
+                <span>Known: <strong id="deck-known-count" style="color: var(--color-post-transition-metal)">0</strong></span> &bull; 
+                <span>Needs Review: <strong id="deck-review-count" style="color: var(--color-alkali-metal)">0</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: ADVANCED CUSTOM QUIZ PANEL -->
+          <div class="study-tab-content" id="tab-quiz">
+            <div id="quiz-setup-panel" class="quiz-setup-panel fade-in">
+              <h3>Practice Quiz Configurator</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 24px;">Configure a personalized quiz generated procedurally from the elements database.</p>
+              
+              <div class="quiz-config-grid">
+                
+                <!-- Number of questions -->
+                <div class="config-card">
+                  <span class="config-label">Number of Questions</span>
+                  <div class="config-options-row">
+                    <label class="config-radio">
+                      <input type="radio" name="quiz-length" value="5" checked>
+                      <span>5 Qs</span>
+                    </label>
+                    <label class="config-radio">
+                      <input type="radio" name="quiz-length" value="10">
+                      <span>10 Qs</span>
+                    </label>
+                    <label class="config-radio">
+                      <input type="radio" name="quiz-length" value="25">
+                      <span>25 Qs</span>
+                    </label>
+                    <label class="config-radio">
+                      <input type="radio" name="quiz-length" value="endless">
+                      <span>Endless</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Formats -->
+                <div class="config-card">
+                  <span class="config-label">Question Formats</span>
+                  <div class="config-checkboxes-column">
+                    <label class="config-check">
+                      <input type="checkbox" name="quiz-format" value="multiple-choice" checked>
+                      <span>Multiple Choice</span>
+                    </label>
+                    <label class="config-check">
+                      <input type="checkbox" name="quiz-format" value="true-false" checked>
+                      <span>True / False</span>
+                    </label>
+                    <label class="config-check">
+                      <input type="checkbox" name="quiz-format" value="property-comparison" checked>
+                      <span>Property Comparisons</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Topics -->
+                <div class="config-card" style="grid-column: span 2;">
+                  <span class="config-label">Topics to Include</span>
+                  <div class="config-checkboxes-grid">
+                    <label class="config-check">
+                      <input type="checkbox" name="quiz-topic" value="symbols" checked>
+                      <span>Symbols & Names</span>
+                    </label>
+                    <label class="config-check">
+                      <input type="checkbox" name="quiz-topic" value="configs" checked>
+                      <span>Electron Configurations</span>
+                    </label>
+                    <label class="config-check">
+                      <input type="checkbox" name="quiz-topic" value="properties" checked>
+                      <span>Physical Stats (Mass, Electronegativity, Density)</span>
+                    </label>
+                    <label class="config-check">
+                      <input type="checkbox" name="quiz-topic" value="history" checked>
+                      <span>Discovery & History</span>
+                    </label>
+                    <label class="config-check">
+                      <input type="checkbox" name="quiz-topic" value="groups" checked>
+                      <span>States, Groups & Periods</span>
+                    </label>
+                  </div>
+                </div>
+
+              </div>
+
+              <button id="start-custom-quiz-btn" class="btn btn-primary" style="margin-top: 24px; padding: 12px 28px; font-size: 1rem; width: 100%;">
+                Generate Quiz & Start
+              </button>
+            </div>
+
+            <!-- Quiz Running Workspace -->
+            <div id="quiz-run-panel" class="quiz-run-panel fade-in" style="display: none;">
+              <!-- Handled dynamically in app.js -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <p>Interactive Periodic Table &copy; 2026. Made with HTML5, Vanilla CSS, and modern JavaScript.</p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="elements-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
